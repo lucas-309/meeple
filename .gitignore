@@ -1,0 +1,46 @@
+# Local data — NEVER commit
+.meeple/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+vault/
+data/
+
+# Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.token
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtualenvs
+.venv/
+venv/
+env/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.swo
+
+# uv
+uv.lock

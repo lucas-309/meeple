@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meeple"
+version = "0.1.0"
+description = "Personal semantic-memory store: ingest your digital life, build a Karpathy-style markdown wiki, talk to it."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Lucas He" }]
+keywords = ["personal-knowledge-management", "second-brain", "obsidian", "imessage", "gmail", "llm-agent"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: Office/Business",
+]
+dependencies = [
+    "sqlalchemy[asyncio]>=2.0",
+    "aiosqlite>=0.19",
+    "click>=8.1",
+    "pydantic>=2.6",
+    "pydantic-settings>=2.2",
+    "rich>=13.7",
+    "python-dotenv>=1.0",
+    "rapidfuzz>=3.9",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+google = [
+    "google-auth>=2.29",
+    "google-auth-oauthlib>=1.2",
+    "google-api-python-client>=2.130",
+    "beautifulsoup4>=4.12",
+]
+openai = ["openai>=1.40"]
+anthropic = ["anthropic>=0.34"]
+all = [
+    "google-auth>=2.29",
+    "google-auth-oauthlib>=1.2",
+    "google-api-python-client>=2.130",
+    "beautifulsoup4>=4.12",
+    "openai>=1.40",
+    "anthropic>=0.34",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+meeple = "meeple.cli:cli"
+
+[project.urls]
+Homepage = "https://github.com/lucas-309/meeple"
+Repository = "https://github.com/lucas-309/meeple"
+Issues = "https://github.com/lucas-309/meeple/issues"
+
+[tool.setuptools.packages.find]
+include = ["meeple*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
